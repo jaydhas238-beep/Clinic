@@ -1,0 +1,626 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Clinic | Premium Healthcare</title>
+
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@600;700&family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      scroll-behavior: smooth;
+    }
+
+    body {
+      font-family: 'Poppins', sans-serif;
+      background: #f8fcff;
+      color: #102033;
+      overflow-x: hidden;
+    }
+
+    a {
+      text-decoration: none;
+      color: inherit;
+    }
+
+    header {
+      position: fixed;
+      top: 0;
+      width: 100%;
+      z-index: 1000;
+      padding: 18px 8%;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      background: rgba(255,255,255,0.75);
+      backdrop-filter: blur(18px);
+      box-shadow: 0 10px 35px rgba(0,0,0,0.06);
+    }
+
+    .logo {
+      font-family: 'Playfair Display', serif;
+      font-size: 30px;
+      font-weight: 700;
+      color: #0479a8;
+    }
+
+    nav a {
+      margin-left: 28px;
+      font-weight: 500;
+      color: #1b344c;
+      transition: 0.3s;
+    }
+
+    nav a:hover {
+      color: #00a6c8;
+    }
+
+    .hero {
+      min-height: 100vh;
+      padding: 150px 8% 80px;
+      display: grid;
+      grid-template-columns: 1.1fr 0.9fr;
+      align-items: center;
+      gap: 50px;
+      background:
+        radial-gradient(circle at top left, #d8f7ff, transparent 35%),
+        linear-gradient(135deg, #ffffff, #eefaff);
+    }
+
+    .hero h1 {
+      font-family: 'Playfair Display', serif;
+      font-size: clamp(46px, 6vw, 78px);
+      line-height: 1.05;
+      color: #09243a;
+      animation: slideUp 1s ease forwards;
+    }
+
+    .hero h1 span {
+      color: #0097b2;
+    }
+
+    .hero p {
+      margin: 25px 0;
+      font-size: 18px;
+      line-height: 1.8;
+      color: #567;
+      max-width: 650px;
+      animation: fadeIn 1.4s ease forwards;
+    }
+
+    .buttons {
+      display: flex;
+      gap: 18px;
+      flex-wrap: wrap;
+    }
+
+    .btn {
+      padding: 15px 28px;
+      border-radius: 50px;
+      font-weight: 600;
+      transition: 0.35s;
+      box-shadow: 0 15px 35px rgba(0,151,178,0.22);
+    }
+
+    .primary {
+      background: linear-gradient(135deg, #00b4d8, #0077b6);
+      color: white;
+    }
+
+    .secondary {
+      background: white;
+      color: #0077b6;
+      border: 1px solid #c8edf5;
+    }
+
+    .btn:hover {
+      transform: translateY(-5px);
+    }
+
+    .hero-card {
+      position: relative;
+      background: rgba(255,255,255,0.82);
+      backdrop-filter: blur(20px);
+      border-radius: 35px;
+      padding: 25px;
+      box-shadow: 0 30px 80px rgba(0,0,0,0.12);
+      animation: float 4s ease-in-out infinite;
+    }
+
+    .hero-card img {
+      width: 100%;
+      height: 470px;
+      object-fit: cover;
+      border-radius: 28px;
+    }
+
+    .badge {
+      position: absolute;
+      bottom: 35px;
+      left: -25px;
+      background: white;
+      padding: 18px 24px;
+      border-radius: 20px;
+      box-shadow: 0 15px 40px rgba(0,0,0,0.15);
+      font-weight: 600;
+      color: #0077b6;
+    }
+
+    section {
+      padding: 90px 8%;
+    }
+
+    .section-title {
+      text-align: center;
+      margin-bottom: 55px;
+    }
+
+    .section-title h2 {
+      font-family: 'Playfair Display', serif;
+      font-size: 44px;
+      color: #09243a;
+    }
+
+    .section-title p {
+      color: #60798c;
+      margin-top: 12px;
+    }
+
+    .about {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 50px;
+      align-items: center;
+    }
+
+    .about img {
+      width: 100%;
+      border-radius: 32px;
+      box-shadow: 0 25px 70px rgba(0,0,0,0.12);
+    }
+
+    .about h2 {
+      font-family: 'Playfair Display', serif;
+      font-size: 42px;
+      color: #09243a;
+    }
+
+    .about p {
+      margin-top: 20px;
+      color: #5c7080;
+      line-height: 1.8;
+    }
+
+    .stats {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 18px;
+      margin-top: 30px;
+    }
+
+    .stat {
+      background: white;
+      padding: 22px;
+      border-radius: 20px;
+      box-shadow: 0 12px 35px rgba(0,0,0,0.07);
+      text-align: center;
+    }
+
+    .stat h3 {
+      color: #0097b2;
+      font-size: 28px;
+    }
+
+    .services-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 28px;
+    }
+
+    .service-card {
+      background: rgba(255,255,255,0.9);
+      padding: 35px;
+      border-radius: 28px;
+      box-shadow: 0 18px 45px rgba(0,0,0,0.08);
+      transition: 0.35s;
+      border: 1px solid #e3f7fb;
+    }
+
+    .service-card:hover {
+      transform: translateY(-12px);
+      box-shadow: 0 30px 70px rgba(0,151,178,0.18);
+    }
+
+    .icon {
+      font-size: 38px;
+      margin-bottom: 18px;
+    }
+
+    .service-card h3 {
+      font-size: 22px;
+      margin-bottom: 12px;
+      color: #09243a;
+    }
+
+    .service-card p {
+      color: #627989;
+      line-height: 1.7;
+    }
+
+    .doctor-section {
+      background: linear-gradient(135deg, #eafaff, #ffffff);
+    }
+
+    .doctor-card {
+      max-width: 850px;
+      margin: auto;
+      background: white;
+      border-radius: 35px;
+      padding: 35px;
+      display: grid;
+      grid-template-columns: 280px 1fr;
+      gap: 35px;
+      box-shadow: 0 25px 70px rgba(0,0,0,0.1);
+      align-items: center;
+    }
+
+    .doctor-card img {
+      width: 100%;
+      border-radius: 28px;
+    }
+
+    .doctor-card h3 {
+      font-family: 'Playfair Display', serif;
+      font-size: 34px;
+      color: #09243a;
+    }
+
+    .doctor-card p {
+      color: #60798c;
+      margin: 15px 0;
+      line-height: 1.8;
+    }
+
+    .testimonials {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 28px;
+    }
+
+    .review {
+      background: white;
+      padding: 32px;
+      border-radius: 25px;
+      box-shadow: 0 16px 45px rgba(0,0,0,0.08);
+    }
+
+    .review h4 {
+      margin-top: 18px;
+      color: #0077b6;
+    }
+
+    .appointment {
+      background: linear-gradient(135deg, #0077b6, #00b4d8);
+      border-radius: 40px;
+      padding: 60px;
+      color: white;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 40px;
+      box-shadow: 0 30px 80px rgba(0,119,182,0.25);
+    }
+
+    .appointment h2 {
+      font-family: 'Playfair Display', serif;
+      font-size: 42px;
+    }
+
+    form {
+      display: grid;
+      gap: 15px;
+    }
+
+    input, textarea {
+      width: 100%;
+      padding: 16px;
+      border: none;
+      outline: none;
+      border-radius: 14px;
+      font-family: 'Poppins', sans-serif;
+    }
+
+    textarea {
+      height: 110px;
+      resize: none;
+    }
+
+    form button {
+      border: none;
+      padding: 16px;
+      border-radius: 50px;
+      background: white;
+      color: #0077b6;
+      font-weight: 700;
+      cursor: pointer;
+      transition: 0.3s;
+    }
+
+    form button:hover {
+      transform: translateY(-4px);
+    }
+
+    footer {
+      text-align: center;
+      padding: 35px;
+      background: #071c2e;
+      color: white;
+    }
+
+    .whatsapp {
+      position: fixed;
+      right: 22px;
+      bottom: 22px;
+      background: #25D366;
+      color: white;
+      padding: 16px 22px;
+      border-radius: 50px;
+      font-weight: 700;
+      box-shadow: 0 15px 35px rgba(37,211,102,0.4);
+      z-index: 1000;
+      animation: pulse 1.7s infinite;
+    }
+
+    @keyframes slideUp {
+      from { opacity: 0; transform: translateY(40px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; }
+      to { opacity: 1; }
+    }
+
+    @keyframes float {
+      0%, 100% { transform: translateY(0); }
+      50% { transform: translateY(-18px); }
+    }
+
+    @keyframes pulse {
+      0% { box-shadow: 0 0 0 0 rgba(37,211,102,0.5); }
+      70% { box-shadow: 0 0 0 18px rgba(37,211,102,0); }
+      100% { box-shadow: 0 0 0 0 rgba(37,211,102,0); }
+    }
+
+    @media(max-width: 900px) {
+      nav {
+        display: none;
+      }
+
+      .hero,
+      .about,
+      .appointment {
+        grid-template-columns: 1fr;
+      }
+
+      .services-grid,
+      .testimonials {
+        grid-template-columns: 1fr;
+      }
+
+      .doctor-card {
+        grid-template-columns: 1fr;
+      }
+
+      .stats {
+        grid-template-columns: 1fr;
+      }
+
+      .hero-card img {
+        height: 360px;
+      }
+
+      .appointment {
+        padding: 35px;
+      }
+    }
+  </style>
+</head>
+
+<body>
+
+  <header>
+    <div class="logo">Clinic</div>
+    <nav>
+      <a href="#home">Home</a>
+      <a href="#about">About</a>
+      <a href="#services">Services</a>
+      <a href="#doctor">Doctor</a>
+      <a href="#contact">Contact</a>
+    </nav>
+  </header>
+
+  <section class="hero" id="home">
+    <div>
+      <h1>Premium Care For Your <span>Health & Wellness</span></h1>
+      <p>
+        Welcome to Clinic, where modern healthcare meets comfort, trust and elegance.
+        Experience expert consultation, advanced treatment and personalized care in a premium environment.
+      </p>
+
+      <div class="buttons">
+        <a href="#contact" class="btn primary">Book Appointment</a>
+        <a href="#services" class="btn secondary">Explore Services</a>
+      </div>
+    </div>
+
+    <div class="hero-card">
+      <img src="https://images.unsplash.com/photo-1666214280557-f1b5022eb634?auto=format&fit=crop&w=900&q=80" alt="Clinic">
+      <div class="badge">Trusted by 10,000+ Patients</div>
+    </div>
+  </section>
+
+  <section id="about">
+    <div class="about">
+      <img src="https://images.unsplash.com/photo-1586773860418-d37222d8fce3?auto=format&fit=crop&w=900&q=80" alt="Clinic Interior">
+
+      <div>
+        <h2>Luxury Healthcare With Human Touch</h2>
+        <p>
+          Clinic is designed to give patients a calm, premium and trustworthy healthcare experience.
+          From consultation to treatment, every detail is handled with care, comfort and professionalism.
+        </p>
+
+        <div class="stats">
+          <div class="stat">
+            <h3>10K+</h3>
+            <p>Patients</p>
+          </div>
+          <div class="stat">
+            <h3>15+</h3>
+            <p>Years Experience</p>
+          </div>
+          <div class="stat">
+            <h3>4.9</h3>
+            <p>Ratings</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="services">
+    <div class="section-title">
+      <h2>Our Premium Services</h2>
+      <p>Complete healthcare solutions with modern treatment and personal attention.</p>
+    </div>
+
+    <div class="services-grid">
+      <div class="service-card">
+        <div class="icon">🩺</div>
+        <h3>General Consultation</h3>
+        <p>Expert diagnosis and treatment for everyday health concerns with proper guidance.</p>
+      </div>
+
+      <div class="service-card">
+        <div class="icon">❤️</div>
+        <h3>Health Checkups</h3>
+        <p>Complete body checkups to help detect health issues early and stay protected.</p>
+      </div>
+
+      <div class="service-card">
+        <div class="icon">💊</div>
+        <h3>Medicine Guidance</h3>
+        <p>Personalized medicine plans with clear instructions and follow-up care.</p>
+      </div>
+
+      <div class="service-card">
+        <div class="icon">🧪</div>
+        <h3>Lab Tests</h3>
+        <p>Quick and accurate diagnostic test support with trusted lab partners.</p>
+      </div>
+
+      <div class="service-card">
+        <div class="icon">👨‍⚕️</div>
+        <h3>Specialist Care</h3>
+        <p>Advanced consultation for specific health problems with expert attention.</p>
+      </div>
+
+      <div class="service-card">
+        <div class="icon">📞</div>
+        <h3>Online Support</h3>
+        <p>Easy appointment booking and WhatsApp support for patient convenience.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="doctor-section" id="doctor">
+    <div class="section-title">
+      <h2>Meet Our Doctor</h2>
+      <p>Experienced, caring and trusted by patients.</p>
+    </div>
+
+    <div class="doctor-card">
+      <img src="https://images.unsplash.com/photo-1622253692010-333f2da6031d?auto=format&fit=crop&w=700&q=80" alt="Doctor">
+      <div>
+        <h3>Dr. Specialist</h3>
+        <p>
+          With years of medical experience, our doctor focuses on accurate diagnosis,
+          ethical treatment and a comfortable patient experience.
+        </p>
+        <a href="#contact" class="btn primary">Consult Now</a>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <div class="section-title">
+      <h2>Patient Reviews</h2>
+      <p>Real trust. Real care. Real results.</p>
+    </div>
+
+    <div class="testimonials">
+      <div class="review">
+        <p>“Very clean clinic and professional doctor. The treatment was explained properly.”</p>
+        <h4>★★★★★ Customer.</h4>
+      </div>
+
+      <div class="review">
+        <p>“Premium experience, polite staff and quick appointment process. Highly recommended.”</p>
+        <h4>★★★★★ Customer.</h4>
+      </div>
+
+      <div class="review">
+        <p>“Best clinic experience. Doctor gives proper time and listens carefully.”</p>
+        <h4>★★★★★ Customer.</h4>
+      </div>
+    </div>
+  </section>
+
+  <section id="contact">
+    <div class="appointment">
+      <div>
+        <h2>Book Your Appointment Today</h2>
+        <p style="margin-top:20px; line-height:1.8;">
+          Get premium healthcare with easy appointment booking.
+          Contact us now and experience professional medical care.
+        </p>
+        <p style="margin-top:20px;"><strong>Phone:</strong> +917972219776</p>
+        <p><strong>Address:</strong> Your Clinic Address, Your City</p>
+      </div>
+
+      <form onsubmit="sendWhatsApp(); return false;">
+        <input type="text" id="name" placeholder="Your Name" required>
+        <input type="tel" id="phone" placeholder="Phone Number" required>
+        <input type="text" id="service" placeholder="Service Required" required>
+        <textarea id="message" placeholder="Your Message"></textarea>
+        <button type="submit">Send Appointment Request</button>
+      </form>
+    </div>
+  </section>
+
+  <footer>
+    <p>© 2026 Clinic. All Rights Reserved.</p>
+  </footer>
+
+  <a class="whatsapp" href="https://wa.me/7972219776" target="_blank">WhatsApp</a>
+
+  <script>
+    function sendWhatsApp() {
+      let name = document.getElementById("name").value;
+      let phone = document.getElementById("phone").value;
+      let service = document.getElementById("service").value;
+      let message = document.getElementById("message").value;
+
+      let text = `Hello Clinic, I want to book an appointment.%0A%0AName: ${name}%0APhone: ${phone}%0AService: ${service}%0AMessage: ${message}`;
+      let number = "7972219776";
+
+      window.open(`https://wa.me/${number}?text=${text}`, "_blank");
+    }
+  </script>
+
+</body>
+</html>
